@@ -1,0 +1,32 @@
+# Example config for Silver Bullet Calendar project
+
+timezone: "Africa/Johannesburg"  # SAST
+year: 2026
+
+tradingview:
+  webhook_secret: ""
+  # Optionally provide a chart URL template for screenshot automation
+  chart_url_template: "https://www.tradingview.com/chart/?symbol={symbol}&interval={interval}"
+  api_key: ""
+
+notion:
+  token: ""
+  database_id: ""
+
+google_sheets:
+  service_account_json: "path/to/service_account.json"
+  spreadsheet_id: ""
+
+discord:
+  webhook_url: ""
+
+email:
+  smtp_server: "smtp.example.com"
+  smtp_port: 587
+  username: ""
+  password: ""
+
+sms:
+  twilio_account_sid: ""
+  twilio_auth_token: ""
+  from_number: "+123456789"

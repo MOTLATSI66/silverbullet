@@ -1,0 +1,41 @@
+# Development Dockerfile with Playwright browsers and common dev tools
+# Based on Playwright image so browser capture tests work inside container
+
+FROM mcr.microsoft.com/playwright/python:1.35
+
+# Set working dir
+WORKDIR /workspace
+
+# Install useful dev tools
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       git \
+       vim \
+       less \
+       htop \
+       curl \
+       jq \
+       netcat \
+       iputils-ping \
+       locales \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create a non-root developer user for convenience
+RUN useradd -m -s /bin/bash dev && echo "dev ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/dev
+
+# Copy requirements and install Python deps
+COPY requirements.txt /workspace/
+RUN python -m pip install --upgrade pip && pip install -r requirements.txt
+
+# Ensure Playwright browsers are installed
+RUN python -m playwright install --with-deps || true
+
+# Create outputs dir
+RUN mkdir -p /workspace/outputs && chown dev:dev /workspace/outputs
+
+USER dev
+ENV HOME=/home/dev
+WORKDIR /workspace
+
+# Default to an interactive shell so developers can exec in
+CMD ["/bin/bash"]

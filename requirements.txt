@@ -1,0 +1,17 @@
+pytz
+pyyaml
+pandas
+python-dateutil
+requests
+matplotlib
+mplfinance
+yfinance
+playwright
+pytest-playwright
+gspread
+google-auth
+notion-client
+python-dotenv
+schedule
+click
+pytest
